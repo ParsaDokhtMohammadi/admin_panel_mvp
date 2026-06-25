@@ -1,0 +1,235 @@
+{
+  "nav": {
+    "dashboard": "داشبورد",
+    "orders": "سفارش‌ها",
+    "customers": "مشتریان",
+    "products": "محصولات",
+    "analytics": "آنالیز",
+    "settings": "تنظیمات"
+  },
+  "dashboard": {
+    "title": "داشبورد",
+    "overview": "نمای کلی",
+    "kpi": {
+      "revenue": "کل درآمد",
+      "orders": "کل سفارش‌ها",
+      "customers": "کل مشتریان",
+      "products": "کل محصولات",
+      "growth": "نسبت به ماه گذشته"
+    },
+    "salesChart": "فروش ماهانه",
+    "topProducts": "۵ محصول برتر",
+    "recentOrders": "سفارش‌های اخیر",
+    "lowStock": "هشدار موجودی کم",
+    "latestCustomers": "مشتریان جدید",
+    "revenueTrend": "روند درآمد",
+    "quickActions": "دسترسی سریع",
+    "addProduct": "افزودن محصول",
+    "addOrder": "سفارش جدید",
+    "addCustomer": "افزودن مشتری",
+    "viewAll": "مشاهده همه",
+    "selectMonth": "انتخاب دوره",
+    "last3months": "۳ ماه اخیر",
+    "last6months": "۶ ماه اخیر",
+    "last12months": "۱۲ ماه اخیر"
+  },
+  "orders": {
+    "title": "سفارش‌ها",
+    "search": "جستجوی سفارش...",
+    "newOrder": "سفارش جدید",
+    "filter": {
+      "all": "همه وضعیت‌ها",
+      "pending": "در انتظار",
+      "processing": "در حال پردازش",
+      "shipped": "ارسال شده",
+      "delivered": "تحویل داده شده",
+      "cancelled": "لغو شده"
+    },
+    "sort": {
+      "dateDesc": "تاریخ (جدیدترین)",
+      "dateAsc": "تاریخ (قدیمی‌ترین)",
+      "totalDesc": "مبلغ (بیشترین)",
+      "totalAsc": "مبلغ (کمترین)",
+      "status": "وضعیت"
+    },
+    "table": {
+      "id": "شماره سفارش",
+      "customer": "مشتری",
+      "date": "تاریخ",
+      "items": "آیتم‌ها",
+      "total": "مبلغ",
+      "status": "وضعیت",
+      "actions": "عملیات"
+    },
+    "modal": {
+      "createTitle": "ایجاد سفارش",
+      "editTitle": "ویرایش سفارش",
+      "viewTitle": "جزئیات سفارش",
+      "customer": "مشتری",
+      "status": "وضعیت",
+      "products": "محصولات",
+      "addItem": "افزودن آیتم",
+      "removeItem": "حذف",
+      "product": "محصول",
+      "quantity": "تعداد",
+      "unitPrice": "قیمت واحد",
+      "subtotal": "جمع جزء",
+      "orderTotal": "جمع کل سفارش"
+    },
+    "confirmDelete": "آیا مطمئنید که می‌خواهید این سفارش را حذف کنید؟ این عمل قابل بازگشت نیست.",
+    "deleted": "سفارش حذف شد",
+    "created": "سفارش ایجاد شد",
+    "updated": "سفارش بروزرسانی شد"
+  },
+  "customers": {
+    "title": "مشتریان",
+    "search": "جستجوی مشتری...",
+    "addCustomer": "افزودن مشتری",
+    "table": {
+      "name": "نام",
+      "email": "ایمیل",
+      "phone": "تلفن",
+      "orders": "سفارش‌ها",
+      "spent": "کل خرید",
+      "joined": "تاریخ عضویت",
+      "actions": "عملیات"
+    },
+    "modal": {
+      "createTitle": "افزودن مشتری",
+      "editTitle": "ویرایش مشتری",
+      "viewTitle": "پروفایل مشتری",
+      "name": "نام کامل",
+      "email": "آدرس ایمیل",
+      "phone": "شماره تلفن",
+      "totalOrders": "تعداد سفارش‌ها",
+      "totalSpent": "کل خرید",
+      "joinedAt": "عضو از",
+      "lastOrder": "آخرین سفارش"
+    },
+    "confirmDelete": "آیا مطمئنید که می‌خواهید این مشتری را حذف کنید؟ این عمل قابل بازگشت نیست.",
+    "deleted": "مشتری حذف شد",
+    "created": "مشتری ایجاد شد",
+    "updated": "مشتری بروزرسانی شد"
+  },
+  "products": {
+    "title": "محصولات",
+    "search": "جستجوی محصول...",
+    "addProduct": "افزودن محصول",
+    "filter": {
+      "allCategories": "همه دسته‌بندی‌ها",
+      "allStock": "همه موجودی‌ها",
+      "inStock": "موجود",
+      "lowStock": "موجودی کم",
+      "outOfStock": "ناموجود"
+    },
+    "view": {
+      "grid": "شبکه‌ای",
+      "table": "جدول"
+    },
+    "table": {
+      "product": "محصول",
+      "category": "دسته‌بندی",
+      "price": "قیمت",
+      "stock": "موجودی",
+      "sku": "کد محصول",
+      "actions": "عملیات"
+    },
+    "modal": {
+      "createTitle": "افزودن محصول",
+      "editTitle": "ویرایش محصول"
+    },
+    "fields": {
+      "name": "نام محصول",
+      "category": "دسته‌بندی",
+      "price": "قیمت (دلار)",
+      "stock": "تعداد موجودی",
+      "sku": "کد محصول",
+      "imageUrl": "آدرس تصویر",
+      "description": "توضیحات"
+    },
+    "stockStatus": {
+      "inStock": "موجود",
+      "lowStock": "موجودی کم",
+      "outOfStock": "ناموجود"
+    },
+    "confirmDelete": "آیا مطمئنید که می‌خواهید این محصول را حذف کنید؟ این عمل قابل بازگشت نیست.",
+    "deleted": "محصول حذف شد",
+    "created": "محصول ایجاد شد",
+    "updated": "محصول بروزرسانی شد"
+  },
+  "analytics": {
+    "title": "آنالیز",
+    "revenue": "آنالیز درآمد",
+    "orders": "آنالیز سفارش‌ها",
+    "productPerformance": "عملکرد محصولات",
+    "customerGrowth": "رشد مشتریان",
+    "totalRevenue": "کل درآمد",
+    "totalOrders": "کل سفارش‌ها",
+    "avgOrderValue": "میانگین ارزش سفارش",
+    "newCustomers": "مشتریان جدید",
+    "period": {
+      "monthly": "ماهانه",
+      "yearly": "سالانه"
+    },
+    "comparison": "نسبت به دوره قبل"
+  },
+  "settings": {
+    "title": "تنظیمات",
+    "appearance": "ظاهر",
+    "language": "زبان",
+    "selectLanguage": "انتخاب زبان",
+    "theme": "تم",
+    "selectTheme": "انتخاب تم",
+    "themeOptions": {
+      "light": "روشن",
+      "dark": "تاریک",
+      "system": "سیستم"
+    },
+    "languageOptions": {
+      "en": "English",
+      "fa": "فارسی"
+    },
+    "data": "مدیریت داده",
+    "resetData": "بازنشانی داده‌های نمونه",
+    "resetDescription": "پاک کردن همه داده‌ها و بازسازی داده‌های نمونه جدید.",
+    "resetConfirm": "همه داده‌های فعلی حذف و داده‌های نمونه جدید جایگزین می‌شود. ادامه می‌دهید؟",
+    "exportData": "خروجی داده",
+    "exportDescription": "دانلود همه داده‌ها به صورت فایل JSON.",
+    "importData": "ورودی داده",
+    "importDescription": "بارگذاری فایل JSON که قبلاً خروجی گرفته‌اید.",
+    "exportSuccess": "داده‌ها با موفقیت خروجی گرفته شد",
+    "importSuccess": "داده‌ها با موفقیت وارد شد",
+    "resetSuccess": "داده‌های نمونه با موفقیت بازنشانی شد",
+    "importError": "خطا در وارد کردن داده — فرمت فایل نامعتبر است"
+  },
+  "common": {
+    "save": "ذخیره",
+    "cancel": "انصراف",
+    "delete": "حذف",
+    "edit": "ویرایش",
+    "view": "مشاهده",
+    "add": "افزودن",
+    "search": "جستجو",
+    "filter": "فیلتر",
+    "sort": "مرتب‌سازی",
+    "actions": "عملیات",
+    "loading": "در حال بارگذاری...",
+    "noData": "داده‌ای یافت نشد",
+    "noResults": "نتیجه‌ای با جستجوی شما مطابقت ندارد",
+    "confirm": "تأیید",
+    "close": "بستن",
+    "back": "برگشت",
+    "next": "بعدی",
+    "previous": "قبلی",
+    "page": "صفحه",
+    "of": "از",
+    "showing": "نمایش",
+    "to": "تا",
+    "results": "نتیجه",
+    "yes": "بله",
+    "no": "خیر",
+    "success": "موفق",
+    "error": "خطا",
+    "rowsPerPage": "ردیف در هر صفحه"
+  }
+}

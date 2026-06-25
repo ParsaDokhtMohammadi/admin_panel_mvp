@@ -1,0 +1,235 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "orders": "Orders",
+    "customers": "Customers",
+    "products": "Products",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "overview": "Overview",
+    "kpi": {
+      "revenue": "Total Revenue",
+      "orders": "Total Orders",
+      "customers": "Total Customers",
+      "products": "Total Products",
+      "growth": "vs last month"
+    },
+    "salesChart": "Monthly Sales",
+    "topProducts": "Top 5 Products",
+    "recentOrders": "Recent Orders",
+    "lowStock": "Low Stock Alert",
+    "latestCustomers": "Latest Customers",
+    "revenueTrend": "Revenue Trend",
+    "quickActions": "Quick Actions",
+    "addProduct": "Add Product",
+    "addOrder": "New Order",
+    "addCustomer": "Add Customer",
+    "viewAll": "View All",
+    "selectMonth": "Select period",
+    "last3months": "Last 3 months",
+    "last6months": "Last 6 months",
+    "last12months": "Last 12 months"
+  },
+  "orders": {
+    "title": "Orders",
+    "search": "Search orders...",
+    "newOrder": "New Order",
+    "filter": {
+      "all": "All Status",
+      "pending": "Pending",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "sort": {
+      "dateDesc": "Date (Newest)",
+      "dateAsc": "Date (Oldest)",
+      "totalDesc": "Total (High-Low)",
+      "totalAsc": "Total (Low-High)",
+      "status": "Status"
+    },
+    "table": {
+      "id": "Order ID",
+      "customer": "Customer",
+      "date": "Date",
+      "items": "Items",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "modal": {
+      "createTitle": "Create Order",
+      "editTitle": "Edit Order",
+      "viewTitle": "Order Details",
+      "customer": "Customer",
+      "status": "Status",
+      "products": "Products",
+      "addItem": "Add Item",
+      "removeItem": "Remove",
+      "product": "Product",
+      "quantity": "Quantity",
+      "unitPrice": "Unit Price",
+      "subtotal": "Subtotal",
+      "orderTotal": "Order Total"
+    },
+    "confirmDelete": "Are you sure you want to delete this order? This action cannot be undone.",
+    "deleted": "Order deleted",
+    "created": "Order created",
+    "updated": "Order updated"
+  },
+  "customers": {
+    "title": "Customers",
+    "search": "Search customers...",
+    "addCustomer": "Add Customer",
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "orders": "Orders",
+      "spent": "Total Spent",
+      "joined": "Joined",
+      "actions": "Actions"
+    },
+    "modal": {
+      "createTitle": "Add Customer",
+      "editTitle": "Edit Customer",
+      "viewTitle": "Customer Profile",
+      "name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "totalOrders": "Total Orders",
+      "totalSpent": "Total Spent",
+      "joinedAt": "Member Since",
+      "lastOrder": "Last Order"
+    },
+    "confirmDelete": "Are you sure you want to delete this customer? This action cannot be undone.",
+    "deleted": "Customer deleted",
+    "created": "Customer created",
+    "updated": "Customer updated"
+  },
+  "products": {
+    "title": "Products",
+    "search": "Search products...",
+    "addProduct": "Add Product",
+    "filter": {
+      "allCategories": "All Categories",
+      "allStock": "All Stock",
+      "inStock": "In Stock",
+      "lowStock": "Low Stock",
+      "outOfStock": "Out of Stock"
+    },
+    "view": {
+      "grid": "Grid",
+      "table": "Table"
+    },
+    "table": {
+      "product": "Product",
+      "category": "Category",
+      "price": "Price",
+      "stock": "Stock",
+      "sku": "SKU",
+      "actions": "Actions"
+    },
+    "modal": {
+      "createTitle": "Add Product",
+      "editTitle": "Edit Product"
+    },
+    "fields": {
+      "name": "Product Name",
+      "category": "Category",
+      "price": "Price ($)",
+      "stock": "Stock Count",
+      "sku": "SKU",
+      "imageUrl": "Image URL",
+      "description": "Description"
+    },
+    "stockStatus": {
+      "inStock": "In Stock",
+      "lowStock": "Low Stock",
+      "outOfStock": "Out of Stock"
+    },
+    "confirmDelete": "Are you sure you want to delete this product? This action cannot be undone.",
+    "deleted": "Product deleted",
+    "created": "Product created",
+    "updated": "Product updated"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "revenue": "Revenue Analytics",
+    "orders": "Orders Analytics",
+    "productPerformance": "Product Performance",
+    "customerGrowth": "Customer Growth",
+    "totalRevenue": "Total Revenue",
+    "totalOrders": "Total Orders",
+    "avgOrderValue": "Avg. Order Value",
+    "newCustomers": "New Customers",
+    "period": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "comparison": "vs previous period"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "language": "Language",
+    "selectLanguage": "Select Language",
+    "theme": "Theme",
+    "selectTheme": "Select Theme",
+    "themeOptions": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "languageOptions": {
+      "en": "English",
+      "fa": "فارسی"
+    },
+    "data": "Data Management",
+    "resetData": "Reset Demo Data",
+    "resetDescription": "Clear all data and regenerate fresh demo data.",
+    "resetConfirm": "This will delete all current data and re-seed with fresh demo data. Continue?",
+    "exportData": "Export Data",
+    "exportDescription": "Download all data as a JSON file.",
+    "importData": "Import Data",
+    "importDescription": "Upload a previously exported JSON file.",
+    "exportSuccess": "Data exported successfully",
+    "importSuccess": "Data imported successfully",
+    "resetSuccess": "Demo data reset successfully",
+    "importError": "Failed to import data — invalid file format"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "actions": "Actions",
+    "loading": "Loading...",
+    "noData": "No data found",
+    "noResults": "No results match your search",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "page": "Page",
+    "of": "of",
+    "showing": "Showing",
+    "to": "to",
+    "results": "results",
+    "yes": "Yes",
+    "no": "No",
+    "success": "Success",
+    "error": "Error",
+    "rowsPerPage": "Rows per page"
+  }
+}
