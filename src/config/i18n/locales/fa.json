@@ -231,5 +231,9 @@
     "success": "موفق",
     "error": "خطا",
     "rowsPerPage": "ردیف در هر صفحه"
+  },
+  "footer": {
+    "developedBy": "توسعه‌یافته توسط",
+    "author": "پارسا دخت محمدی"
   }
 }

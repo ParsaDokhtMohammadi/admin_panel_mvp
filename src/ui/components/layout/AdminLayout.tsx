@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet } from 'react-router'
 import { Sidebar } from './Sidebar'
 import { TopNav } from './TopNav'
+import { Footer } from './Footer'
 import { PageTransition } from '../common/PageTransition'
 
 export default function AdminLayout() {
@@ -19,6 +20,7 @@ export default function AdminLayout() {
             </PageTransition>
           </div>
         </main>
+        <Footer />
       </div>
     </div>
   )

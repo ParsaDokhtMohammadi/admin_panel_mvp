@@ -231,5 +231,9 @@
     "success": "Success",
     "error": "Error",
     "rowsPerPage": "Rows per page"
+  },
+  "footer": {
+    "developedBy": "Developed by",
+    "author": "Parsa Dokht Mohammadi"
   }
 }
