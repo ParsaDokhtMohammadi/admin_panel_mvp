@@ -1,7 +1,5 @@
-import { useEffect } from 'react'
 import { Route, Routes } from 'react-router'
 import { lazy, Suspense } from 'react'
-import { seedDataIfEmpty } from './utils/seedData'
 import AdminLayout from './ui/components/layout/AdminLayout'
 
 const DashboardPage = lazy(() => import('./ui/modules/Dashboard/DashboardPage'))
@@ -12,10 +10,6 @@ const AnalyticsPage = lazy(() => import('./ui/modules/Analytics/AnalyticsPage'))
 const SettingsPage = lazy(() => import('./ui/modules/Settings/SettingsPage'))
 
 function App() {
-  useEffect(() => {
-    seedDataIfEmpty()
-  }, [])
-
   return (
     <Suspense fallback={<div className="flex h-screen items-center justify-center text-[var(--text-secondary)]">Loading...</div>}>
       <Routes>

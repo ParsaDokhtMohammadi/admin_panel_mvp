@@ -5,20 +5,29 @@ import type { DashboardStats, MonthlyStat } from '../types/dashboard'
 import { lsGet, lsSet } from './localStorage'
 
 const firstNames = [
+  'Leila', 'Nika', 'Theo', 'Maya', 'Leo', 'Sofia', 'Amir', 'Aria',
   'James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda',
   'William', 'Barbara', 'David', 'Susan', 'Richard', 'Jessica', 'Joseph', 'Sarah',
   'Thomas', 'Karen', 'Charles', 'Lisa', 'Emma', 'Noah', 'Olivia', 'Liam',
   'Sophia', 'Mason', 'Ava', 'Ethan', 'Isabella', 'Lucas',
 ]
 const lastNames = [
+  'Nazari', 'Kim', 'Rivera', 'Costa', 'Patel', 'Chen', 'Rossi', 'Park',
   'Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis',
   'Wilson', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin',
   'Thompson', 'Young', 'Robinson', 'Lewis', 'Walker', 'Hall', 'Allen', 'King',
   'Wright', 'Scott', 'Green', 'Baker', 'Adams', 'Nelson',
 ]
-const domains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com']
 
 const productData: Array<{ name: string; category: ProductCategory; priceRange: [number, number]; description: string }> = [
+  { name: 'Pocket Photo Printer', category: 'Electronics', priceRange: [89, 129], description: 'Print wallet-size photos directly from your phone.' },
+  { name: 'Canvas Field Jacket', category: 'Clothing', priceRange: [68, 98], description: 'Midweight cotton canvas with four patch pockets.' },
+  { name: 'Pistachio Granola', category: 'Food', priceRange: [9, 15], description: 'Toasted oats with pistachios and dried cherries, 400 g.' },
+  { name: 'Urban Sketching Guide', category: 'Books', priceRange: [18, 28], description: 'Illustrated exercises in perspective and watercolor.' },
+  { name: 'Oak Reading Lamp', category: 'Home', priceRange: [45, 85], description: 'Dimmable desk lamp with a solid oak base.' },
+  { name: 'Trail Running Vest', category: 'Sports', priceRange: [55, 95], description: 'Lightweight 5 L vest with two soft flasks.' },
+  { name: 'Rosewater Cleanser', category: 'Beauty', priceRange: [14, 24], description: 'Gentle daily gel cleanser, 150 ml.' },
+  { name: 'Wooden Marble Run', category: 'Toys', priceRange: [32, 54], description: 'Build winding tracks with 48 modular pieces.' },
   { name: 'Wireless Headphones Pro', category: 'Electronics', priceRange: [79, 299], description: 'Premium wireless headphones with active noise cancellation.' },
   { name: 'Smart Watch Series X', category: 'Electronics', priceRange: [199, 499], description: 'Advanced smartwatch with health tracking and GPS.' },
   { name: '4K Gaming Monitor', category: 'Electronics', priceRange: [299, 799], description: 'Ultra-sharp 4K display with 144Hz refresh rate.' },
@@ -74,10 +83,19 @@ function addMonths(date: Date, n: number): Date {
 }
 
 export function seedDataIfEmpty(): void {
-  if (lsGet('admin_seeded', false)) return
+  const version = lsGet<number | boolean>('admin_seeded', false)
+  if (version === 2) return
 
-  // Products
-  const products: Product[] = productData.map((p, i) => {
+  // Generate a separate batch so saved records and their relationships stay intact.
+  const savedProducts = lsGet<Product[]>('admin_products', [])
+  const savedCustomers = lsGet<Customer[]>('admin_customers', [])
+  const savedOrders = lsGet<Order[]>('admin_orders', [])
+  const upgrading = version || savedProducts.length || savedCustomers.length || savedOrders.length
+  const now = new Date()
+  const months = upgrading ? 3 : 12
+  const startDate = new Date(now.getFullYear(), now.getMonth() - months + 1, 1)
+  const catalog = upgrading ? productData.slice(0, 8) : productData
+  const products: Product[] = catalog.map((p, i) => {
     const id = crypto.randomUUID()
     const price = parseFloat((randInt(p.priceRange[0] * 100, p.priceRange[1] * 100) / 100).toFixed(2))
     const isLowStock = i % 6 === 0
@@ -90,34 +108,32 @@ export function seedDataIfEmpty(): void {
       stock,
       imageUrl: `https://picsum.photos/seed/${id.slice(0, 8)}/400/300`,
       description: p.description,
-      sku: `SKU-${String(i + 1).padStart(4, '0')}`,
-      createdAt: new Date(Date.now() - randInt(30, 365) * 86400000).toISOString(),
+      sku: `SKU-${i < 8 ? 'NEW-' : ''}${String(i < 8 ? i + 1 : i - 7).padStart(4, '0')}`,
+      createdAt: new Date(startDate.getTime() - randInt(1, 90) * 86400000).toISOString(),
       updatedAt: new Date().toISOString(),
     }
   })
 
   // Customers
   const customers: Customer[] = []
-  const usedNames = new Set<string>()
-  const now = new Date()
-  for (let i = 0; i < 50; i++) {
-    let name = ''
+  const usedNames = new Set(savedCustomers.map(c => c.name))
+  for (let i = 0; i < (upgrading ? 12 : 62); i++) {
+    let name: string
     do {
       name = `${randItem(firstNames)} ${randItem(lastNames)}`
     } while (usedNames.has(name))
     usedNames.add(name)
 
     const [first, last] = name.split(' ')
-    const domain = randItem(domains)
-    const joinMonthsAgo = randInt(1, 12)
-    const joinDate = new Date(now)
-    joinDate.setMonth(joinDate.getMonth() - joinMonthsAgo)
-    joinDate.setDate(randInt(1, 28))
+    const joinDate = addMonths(startDate, i % months)
+    if (i >= months) {
+      joinDate.setDate(randInt(1, monthKey(joinDate) === monthKey(now) ? now.getDate() : 28))
+    }
 
     customers.push({
       id: crypto.randomUUID(),
       name,
-      email: `${first.toLowerCase()}.${last.toLowerCase()}${randInt(1, 99)}@${domain}`,
+      email: `${first.toLowerCase()}.${last.toLowerCase()}${randInt(1, 99)}@example.com`,
       phone: `+1 (${randInt(200, 999)}) ${randInt(200, 999)}-${randInt(1000, 9999)}`,
       avatarUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${first}${last}`,
       totalOrders: 0,
@@ -127,29 +143,16 @@ export function seedDataIfEmpty(): void {
     })
   }
 
-  // Orders — generate over 12 months, growing trend
   const orders: Order[] = []
-  const monthlyMap = new Map<string, MonthlyStat>()
-
-  const startDate = new Date(now)
-  startDate.setMonth(startDate.getMonth() - 11)
-  startDate.setDate(1)
-
-  for (let m = 0; m < 12; m++) {
+  for (let m = 0; m < months; m++) {
     const monthDate = addMonths(startDate, m)
-    const key = monthKey(monthDate)
-    const label = monthLabel(monthDate)
-    const baseCount = 12 + Math.floor(m * 1.8)
-    const orderCount = randInt(baseCount, baseCount + 8)
-
-    const stat: MonthlyStat = { month: key, label, revenue: 0, orders: 0, newCustomers: 0 }
+    const end = Math.min(now.getTime(), addMonths(monthDate, 1).getTime() - 1)
+    const baseCount = upgrading ? 8 + m * 4 : 14 + m * 2
+    const orderCount = randInt(baseCount, baseCount + 4)
 
     for (let o = 0; o < orderCount; o++) {
-      const customer = randItem(customers)
-      const orderDay = randInt(1, 28)
-      const orderDate = new Date(monthDate.getFullYear(), monthDate.getMonth(), orderDay)
-      if (orderDate > now) break
-
+      const orderDate = new Date(o === 0 ? end : randInt(monthDate.getTime(), end))
+      const customer = randItem(customers.filter(c => c.joinedAt <= orderDate.toISOString()))
       const itemCount = randInt(1, 4)
       const items = Array.from({ length: itemCount }, () => {
         const product = randItem(products)
@@ -192,18 +195,25 @@ export function seedDataIfEmpty(): void {
       if (!customer.lastOrderAt || orderDate.toISOString() > customer.lastOrderAt) {
         customer.lastOrderAt = orderDate.toISOString()
       }
-
-      stat.revenue += total
-      stat.orders++
     }
-
-    // Count customers who joined this month
-    stat.newCustomers = customers.filter(c => c.joinedAt.startsWith(key)).length
-    stat.revenue = parseFloat(stat.revenue.toFixed(2))
-    monthlyMap.set(key, stat)
   }
 
-  const monthlyStats = Array.from(monthlyMap.values())
+  products.push(...savedProducts)
+  customers.push(...savedCustomers)
+  orders.push(...savedOrders)
+
+  const monthlyStats: MonthlyStat[] = Array.from({ length: 12 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1)
+    const month = monthKey(date)
+    const monthlyOrders = orders.filter(o => monthKey(new Date(o.createdAt)) === month)
+    return {
+      month,
+      label: monthLabel(date),
+      orders: monthlyOrders.length,
+      revenue: Number(monthlyOrders.reduce((sum, o) => sum + o.total, 0).toFixed(2)),
+      newCustomers: customers.filter(c => monthKey(new Date(c.joinedAt)) === month).length,
+    }
+  })
 
   const last = monthlyStats[monthlyStats.length - 1]
   const prev = monthlyStats[monthlyStats.length - 2]
@@ -226,7 +236,7 @@ export function seedDataIfEmpty(): void {
   lsSet('admin_customers', customers)
   lsSet('admin_orders', orders)
   lsSet('admin_stats', stats)
-  lsSet('admin_seeded', true)
+  lsSet('admin_seeded', 2)
 }
 
 export function resetSeedData(): void {
