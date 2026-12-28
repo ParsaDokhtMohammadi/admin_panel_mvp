@@ -8,7 +8,7 @@ export function Footer() {
       <p className="text-xs text-[var(--text-secondary)] text-center">
         {t('footer.developedBy')}{' '}
         <a
-          href="https://parsaweb.vercel.app"
+          href="https://www.parsadm.ir"
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-violet-500 hover:text-violet-400 hover:underline transition-colors"
